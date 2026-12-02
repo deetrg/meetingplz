@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<title>MeetingPlz. Never forget a meeting again.</title>
+<title>MeetingPlz. Never join a meeting late again.</title>
 <meta name="description" content="Two minutes before every meeting, a plane flies across your screen with one button: Join. Free on Mac, Windows, iPhone, Chrome and the web.">
 <!--HEAD-->
 <link rel="canonical" href="https://meetingplz.nonolingo.com/">
@@ -12,64 +12,50 @@
 <meta property="og:url" content="https://meetingplz.nonolingo.com/">
 <meta property="og:image" content="https://meetingplz.nonolingo.com/shared/art/icon-512.png">
 </head>
-<body class="grain" data-view="landing_view">
-<div class="page">
+<body data-view="landing_view">
 <!--HEADER-->
 <main>
-<section class="nh">
-<div class="nh__text">
-<h1 class="nh__h">Never miss a meeting again.</h1>
-<p class="nh__sub">Two minutes before every meeting, a plane flies across your screen with one button: Join.</p>
-<div class="nh__cta">
+<section class="hero">
+<p class="hero__kick"><span class="dot"></span>Your next meeting starts in</p>
+<div class="clock" aria-hidden="true"><span id="cd">2:00</span></div>
+<h1 class="hero__h">Stop being <em>that</em> person who joins late.</h1>
+<p class="hero__sub">MeetingPlz takes over your screen right before every Google Calendar meeting. One big button: Join. That's it.</p>
+<div class="hero__cta">
 <a class="btn btn--primary" id="dl-main" data-m="download_click_mac" href="https://github.com/deetrg/meetingplz/releases/latest/download/MeetingPlz-mac.dmg"><span id="dl-label">Download for Mac</span></a>
-<a class="btn btn--text" id="dl-alt" href="/app">Use it in the browser</a>
+<a class="btn btn--ghost" id="dl-alt" href="/app">Try it in your browser</a>
 </div>
-<p class="nh__free">Free on Mac, Windows, iPhone and Chrome.</p>
-</div>
-<ol class="board" aria-label="Example departures board">
-<li class="board__row"><span class="board__t">09:58</span><span class="board__n">Standup</span><span class="board__s">Landed</span></li>
-<li class="board__row board__row--now"><span class="board__t">10:00</span><span class="board__n">Quick sync with design</span><span class="board__s">Boarding</span></li>
-<li class="board__row"><span class="board__t">11:30</span><span class="board__n">Customer call</span><span class="board__s">On time</span></li>
-<li class="board__row"><span class="board__t">14:00</span><span class="board__n">Weekly planning</span><span class="board__s">On time</span></li>
-</ol>
+<p class="hero__free">Free. Mac, Windows, Chrome, iPhone.</p>
 </section>
 
-<section class="show" aria-label="MeetingPlz demo">
-<div class="win" id="win" role="img" aria-label="A reminder flies across a desktop two minutes before a meeting and lands as a boarding pass with a Join button.">
-<div class="win__cal" aria-hidden="true">
-<div class="cal__hours"><span>9</span><span>10</span><span>11</span><span>12</span><span>1</span></div>
-<div class="cal__col"><b class="lab">Mon</b><u style="top:6%;height:20%"></u><u style="top:46%;height:16%"></u></div>
-<div class="cal__col"><b class="lab">Tue</b><u style="top:22%;height:22%"></u><u style="top:68%;height:14%"></u></div>
-<div class="cal__col"><b class="lab">Wed</b><u style="top:10%;height:14%"></u><u style="top:30%;height:26%"></u><u style="top:72%;height:18%"></u></div>
-<div class="cal__col"><b class="lab">Thu</b><u style="top:38%;height:20%"></u></div>
-<div class="cal__col"><b class="lab">Fri</b><u style="top:14%;height:18%"></u><u style="top:58%;height:22%"></u></div>
+<section class="stage" aria-label="MeetingPlz demo">
+<div class="stage__frame">
+<div class="win" id="win" role="img" aria-label="A reminder flies across a desktop two minutes before a meeting and lands as a card with a Join button.">
+<div class="win__fake" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </div>
 </div>
-<noscript><div class="show__video">
-<video src="/assets/video/demo-vertical-720.mp4" poster="/assets/video/demo-poster.webp" autoplay muted loop playsinline controls preload="metadata" aria-label="MeetingPlz demo"></video>
-</div></noscript>
-<p class="show__cap">The real reminder, playing at 7x speed.</p>
+<noscript><video src="/assets/video/demo-vertical-720.mp4" poster="/assets/video/demo-poster.webp" autoplay muted loop playsinline controls preload="metadata"></video></noscript>
+<p class="stage__cap">The real thing, sped up 7x.</p>
 </section>
 
-<section class="how" id="departures" aria-labelledby="how-h">
-<h2 class="sec-h" id="how-h">Built to get you in the room</h2>
-<ol class="how__list">
-<li><b>Every Google account, one board.</b><span>Work and personal calendars land in one list.</span></li>
-<li><b>Only real meetings ring.</b><span>Solo blocks, all-day events and declined invites stay quiet.</span></li>
-<li><b>Your lead time.</b><span>Anywhere from 30 seconds to 10 minutes before.</span></li>
-</ol>
+<section class="why" id="departures" aria-labelledby="how-h">
+<h2 class="sec-h" id="how-h">Notifications whisper.<br>MeetingPlz shouts.</h2>
+<div class="cards">
+<article class="card card--a"><span class="card__n">01</span><h3>Impossible to miss</h3><p>A plane flies across your screen, or a full-screen card blocks your work until you join.</p></article>
+<article class="card card--b"><span class="card__n">02</span><h3>Only real meetings</h3><p>Solo blocks, all-day events and declined invites stay quiet.</p></article>
+<article class="card card--c"><span class="card__n">03</span><h3>All your calendars</h3><p>Work and personal Google accounts in one list. Pick 30 seconds to 10 minutes ahead.</p></article>
+</div>
 </section>
 
-<section class="get" id="download" aria-labelledby="get-h">
-<h2 class="sec-h" id="get-h">Get MeetingPlz</h2>
+<section class="dl" id="download" aria-labelledby="get-h">
+<h2 class="sec-h" id="get-h">Get it free.</h2>
 <!--DOWNLOADS-->
 </section>
 </main>
-</div>
 <!--FOOTER-->
 <script src="/shared/core.js"></script>
 <script src="/shared/reminder/reminder.iife.js"></script>
 <script src="/assets/m.js"></script>
 <script src="/assets/home.js"></script>
+<script>(function(){var e=document.getElementById('cd');if(!e||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var t=120;setInterval(function(){t=t>0?t-1:120;e.textContent=Math.floor(t/60)+':'+('0'+t%60).slice(-2);e.parentNode.classList.toggle('clock--hot',t<=10)},1000)})();</script>
 </body>
 </html>
