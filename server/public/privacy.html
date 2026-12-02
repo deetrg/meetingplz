@@ -18,7 +18,7 @@
 <main class="doc">
 <span class="lab">Legal</span>
 <h1>Privacy Policy</h1>
-<p class="date">Effective 25 October 2026</p>
+<p class="date">Effective 3 December 2026</p>
 <h2>Who we are</h2>
 <p>MeetingPlz is a free meeting reminder made by Dai Truong, an independent developer. Contact: <a href="mailto:daitq3010@gmail.com">daitq3010@gmail.com</a>.</p>
 <h2>What we access</h2>
@@ -27,6 +27,8 @@
 <p>Only two things from Google: your Google refresh token, stored encrypted, and the meeting times and titles for the next 24 hours, used to send you reminders. We also keep your account email, your reminder settings, your notification subscriptions, and the name of the campaign link you came from, if any. Nothing else.</p>
 <h2>Why</h2>
 <p>Only to show you a reminder shortly before a meeting starts, on your devices.</p>
+<h2>How we protect your data</h2>
+<p>All traffic between your devices, MeetingPlz and Google is encrypted in transit with HTTPS (TLS). Your Google refresh token is encrypted at rest with AES-256-GCM, and the key is kept as a server secret, separate from the database. Sign-in sessions are stored only as SHA-256 hashes with a secret pepper, never as raw tokens. Data is held in Cloudflare's infrastructure (Workers and D1), which encrypts stored data at rest. Only the developer can access the production systems. Cached meetings cover only the next 24 hours and are replaced on every refresh. Data is never used to train AI models.</p>
 <h2>Sharing</h2>
 <p>Your data is never sold, never shared for advertising, and never used for anything other than showing you meeting reminders. We count anonymous page and button events (no cookies, no IP addresses, nothing tied to you) to see how many people use MeetingPlz.</p>
 <h2>Deleting your data</h2>
