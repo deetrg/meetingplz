@@ -11,6 +11,10 @@
     if (isWin) { btn.href = 'https://github.com/deetrg/meetingplz/releases/latest/download/MeetingPlz-windows-setup.exe'; btn.setAttribute('data-m', 'download_click_win'); label.textContent = 'Download for Windows'; }
     else if (isIOS) { btn.removeAttribute('data-m'); btn.href = '/iphone'; label.textContent = 'Get it on iPhone'; }
     else if (!isMac) { btn.removeAttribute('data-m'); btn.href = '#download'; label.textContent = 'Choose your download'; }
+    var small = window.matchMedia('(max-width: 700px)').matches || /Android/i.test(ua);
+    var alt = document.getElementById('dl-alt');
+    if (isIOS) { if (alt) alt.hidden = true; }
+    else if (small) { btn.removeAttribute('data-m'); btn.href = '/app'; label.textContent = 'Open the web app'; if (alt) alt.hidden = true; }
   }
 
   /* ---- live fly-by ---- */

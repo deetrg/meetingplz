@@ -16,20 +16,26 @@
 <div class="page">
 <!--HEADER-->
 <main>
-<section class="hero">
-<div class="hero__plane" aria-hidden="true"><!--ART:plane--></div>
-<p class="lab hero__eyebrow"><span class="live-dot" aria-hidden="true"></span><span>Now boarding<span class="hide-sm"> &middot; Mac, Windows, iPhone, Chrome</span></span></p>
-<h1 class="hero__h">Never forget a meeting <em>again</em>.</h1>
-<p class="hero__sub">Two minutes before every meeting, a plane flies across your screen with one button: Join.</p>
-<div class="hero__cta">
-<a class="btn btn--primary" id="dl-main" data-m="download_click_mac" href="https://github.com/deetrg/meetingplz/releases/latest/download/MeetingPlz-mac.dmg"><span id="dl-label">Download for Mac</span><span class="arr" aria-hidden="true">&rarr;</span></a>
-<a class="btn btn--text" href="/app">Use it in the browser</a>
+<section class="nh">
+<div class="nh__text">
+<h1 class="nh__h">Never miss a meeting again.</h1>
+<p class="nh__sub">Two minutes before every meeting, a plane flies across your screen with one button: Join.</p>
+<div class="nh__cta">
+<a class="btn btn--primary" id="dl-main" data-m="download_click_mac" href="https://github.com/deetrg/meetingplz/releases/latest/download/MeetingPlz-mac.dmg"><span id="dl-label">Download for Mac</span></a>
+<a class="btn btn--text" id="dl-alt" href="/app">Use it in the browser</a>
 </div>
+<p class="nh__free">Free on Mac, Windows, iPhone and Chrome.</p>
+</div>
+<ol class="board" aria-label="Example departures board">
+<li class="board__row"><span class="board__t">09:58</span><span class="board__n">Standup</span><span class="board__s">Landed</span></li>
+<li class="board__row board__row--now"><span class="board__t">10:00</span><span class="board__n">Quick sync with design</span><span class="board__s">Boarding</span></li>
+<li class="board__row"><span class="board__t">11:30</span><span class="board__n">Customer call</span><span class="board__s">On time</span></li>
+<li class="board__row"><span class="board__t">14:00</span><span class="board__n">Weekly planning</span><span class="board__s">On time</span></li>
+</ol>
 </section>
 
 <section class="show" aria-label="MeetingPlz demo">
 <div class="win" id="win" role="img" aria-label="A reminder flies across a desktop two minutes before a meeting and lands as a boarding pass with a Join button.">
-<div class="win__bar" aria-hidden="true"><i></i><i></i><i></i><span class="lab">Calendar</span><span class="lab win__day">Today</span></div>
 <div class="win__cal" aria-hidden="true">
 <div class="cal__hours"><span>9</span><span>10</span><span>11</span><span>12</span><span>1</span></div>
 <div class="cal__col"><b class="lab">Mon</b><u style="top:6%;height:20%"></u><u style="top:46%;height:16%"></u></div>
@@ -42,20 +48,20 @@
 <noscript><div class="show__video">
 <video src="/assets/video/demo-vertical-720.mp4" poster="/assets/video/demo-poster.webp" autoplay muted loop playsinline controls preload="metadata" aria-label="MeetingPlz demo"></video>
 </div></noscript>
+<p class="show__cap">The real reminder, playing at 7x speed.</p>
 </section>
 
-<section class="dep" id="departures" aria-labelledby="dep-h">
-<div class="dep__head"><h2 class="lab" id="dep-h">Departures</h2><span class="lab">Why it works</span></div>
-<ol class="dep__rows">
-<li class="dep__row"><span class="dep__t">09:58</span><span class="dep__n">Every Google account, one board.</span><span class="chip">On time</span></li>
-<li class="dep__row"><span class="dep__t">10:00</span><span class="dep__n">Only real meetings ring.</span><span class="chip chip--boarding">Boarding</span></li>
-<li class="dep__row"><span class="dep__t">10:02</span><span class="dep__n">30 seconds to 10 minutes, your call.</span><span class="chip">On time</span></li>
-<li class="dep__row"><span class="dep__t">10:05</span><span class="dep__n">Free on Mac, Windows, iPhone and Chrome.</span><span class="chip chip--final">Final call</span></li>
+<section class="how" id="departures" aria-labelledby="how-h">
+<h2 class="sec-h" id="how-h">Built to get you in the room</h2>
+<ol class="how__list">
+<li><b>Every Google account, one board.</b><span>Work and personal calendars land in one list.</span></li>
+<li><b>Only real meetings ring.</b><span>Solo blocks, all-day events and declined invites stay quiet.</span></li>
+<li><b>Your lead time.</b><span>Anywhere from 30 seconds to 10 minutes before.</span></li>
 </ol>
 </section>
 
 <section class="get" id="download" aria-labelledby="get-h">
-<div class="get__head"><span class="lab">Choose your gate</span><h2 class="serif get__h" id="get-h">Get MeetingPlz</h2></div>
+<h2 class="sec-h" id="get-h">Get MeetingPlz</h2>
 <!--DOWNLOADS-->
 </section>
 </main>
