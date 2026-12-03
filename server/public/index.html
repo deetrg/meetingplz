@@ -12,43 +12,46 @@
 <meta property="og:url" content="https://meetingplz.nonolingo.com/">
 <meta property="og:image" content="https://meetingplz.nonolingo.com/shared/art/icon-512.png">
 </head>
-<body data-view="landing_view">
+<body class="desk" data-view="landing_view">
 <!--HEADER-->
-<main>
-<section class="hero">
-<p class="hero__kick"><span class="dot"></span>Your next meeting starts in</p>
-<div class="clock" aria-hidden="true"><span id="cd">2:00</span></div>
-<h1 class="hero__h">Stop being <em>that</em> person who joins late.</h1>
-<p class="hero__sub">MeetingPlz takes over your screen right before every Google Calendar meeting. One big button: Join. That's it.</p>
+<main class="desktop">
+<section class="w w--hero" aria-labelledby="hero-h">
+<div class="w__bar"><i></i><span>MeetingPlz.app</span></div>
+<div class="w__body hero">
+<p class="px">&#9992; now boarding</p>
+<h1 id="hero-h">Never be late<br>to a meeting again.</h1>
+<p class="hero__sub">Two minutes before every Google Calendar meeting, a little plane flies across your screen and hands you one button: <b>Join</b>.</p>
 <div class="hero__cta">
 <a class="btn btn--primary" id="dl-main" data-m="download_click_mac" href="https://github.com/deetrg/meetingplz/releases/latest/download/MeetingPlz-mac.dmg"><span id="dl-label">Download for Mac</span></a>
-<a class="btn btn--ghost" id="dl-alt" href="/app">Try it in your browser</a>
+<a class="btn" id="dl-alt" href="/app">Try it in your browser</a>
 </div>
-<p class="hero__free">Free. Mac, Windows, Chrome, iPhone.</p>
+<p class="hero__free px">free &middot; mac &middot; windows &middot; chrome &middot; iphone</p>
+</div>
 </section>
 
-<section class="stage" aria-label="MeetingPlz demo">
-<div class="stage__frame">
-<div class="win" id="win" role="img" aria-label="A reminder flies across a desktop two minutes before a meeting and lands as a card with a Join button.">
-<div class="win__fake" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<section class="w w--demo" aria-label="MeetingPlz demo">
+<div class="w__bar"><i></i><span>Calendar &mdash; Today</span></div>
+<div class="w__body w__body--flush">
+<div class="win" id="win" role="img" aria-label="A plane flies across a calendar two minutes before a meeting and lands as a card with a Join button.">
+<div class="cal" aria-hidden="true"><b style="top:8%;height:18%">Standup</b><b style="top:34%;height:22%" class="hot">Quick sync with design</b><b style="top:64%;height:20%">Weekly planning</b></div>
 </div>
 </div>
 <noscript><video src="/assets/video/demo-vertical-720.mp4" poster="/assets/video/demo-poster.webp" autoplay muted loop playsinline controls preload="metadata"></video></noscript>
-<p class="stage__cap">The real thing, sped up 7x.</p>
+<p class="cap px">the real reminder &middot; 7x speed</p>
 </section>
 
-<section class="why" id="departures" aria-labelledby="how-h">
-<h2 class="sec-h" id="how-h">Notifications whisper.<br>MeetingPlz shouts.</h2>
-<div class="cards">
-<article class="card card--a"><span class="card__n">01</span><h3>Impossible to miss</h3><p>A plane flies across your screen, or a full-screen card blocks your work until you join.</p></article>
-<article class="card card--b"><span class="card__n">02</span><h3>Only real meetings</h3><p>Solo blocks, all-day events and declined invites stay quiet.</p></article>
-<article class="card card--c"><span class="card__n">03</span><h3>All your calendars</h3><p>Work and personal Google accounts in one list. Pick 30 seconds to 10 minutes ahead.</p></article>
-</div>
+<section class="notes" id="departures" aria-labelledby="how-h">
+<h2 class="sr" id="how-h">How it works</h2>
+<article class="w w--note n1"><div class="w__bar"><i></i><span>Read Me</span></div><div class="w__body"><h3>Loud on purpose</h3><p>Calendar pop-ups whisper. MeetingPlz flies a plane across your screen, or takes it over until you join.</p></div></article>
+<article class="w w--note n2"><div class="w__bar"><i></i><span>Settings</span></div><div class="w__body"><h3>Only real meetings</h3><p>Solo blocks, all-day events and declined invites stay quiet. Ring 30 seconds to 10 minutes ahead.</p></div></article>
+<article class="w w--note n3"><div class="w__bar"><i></i><span>Accounts</span></div><div class="w__body"><h3>Every calendar</h3><p>Work and personal Google accounts in one list. Read-only. Delete your account any time.</p></div></article>
 </section>
 
-<section class="dl" id="download" aria-labelledby="get-h">
-<h2 class="sec-h" id="get-h">Get it free.</h2>
+<section class="w w--dl" id="download" aria-labelledby="get-h">
+<div class="w__bar"><i></i><span>Get MeetingPlz</span></div>
+<div class="w__body"><h2 id="get-h" class="px">choose your gate</h2>
 <!--DOWNLOADS-->
+</div>
 </section>
 </main>
 <!--FOOTER-->
@@ -56,6 +59,5 @@
 <script src="/shared/reminder/reminder.iife.js"></script>
 <script src="/assets/m.js"></script>
 <script src="/assets/home.js"></script>
-<script>(function(){var e=document.getElementById('cd');if(!e||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var t=120;setInterval(function(){t=t>0?t-1:120;e.textContent=Math.floor(t/60)+':'+('0'+t%60).slice(-2);e.parentNode.classList.toggle('clock--hot',t<=10)},1000)})();</script>
 </body>
 </html>
