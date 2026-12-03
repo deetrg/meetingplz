@@ -15,3 +15,6 @@ h1,h2,.h1,.h2{font-family:var(--display)!important;font-weight:600!important;let
 .btn--primary:hover{background:#FFD84D!important}
 .wordmark i,.wm-dot{color:#0A0A0A}
 .lab,.tag{text-transform:none!important;letter-spacing:0!important}
+:root:root:root:root{--sans:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",sans-serif;--display:var(--sans);--mono:"Geist Mono",ui-monospace,monospace}
+h1,h2,.h1,.h2{font-weight:700!important;letter-spacing:-.045em!important}
+.btn--primary{border-radius:14px!important;font-weight:600!important}

@@ -159,3 +159,43 @@ body{background:var(--bg);color:var(--t1)}
 .lab{color:#0A0A0A;opacity:.7}
 .steps{background:#E3F3F4;border:2px solid #0A0A0A}
 :focus-visible{outline-color:#0A0A0A}
+
+/* v5.2 full Nonolingo brand system (Dai #756): Inter + Geist Mono, butter highlight, floating nav, slabs. No mascot. */
+:root{--sans:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",sans-serif;--mono:"Geist Mono",ui-monospace,monospace;--ease:cubic-bezier(.32,.72,0,1)}
+body{font:400 17px/1.55 var(--sans)}
+.hl{background:#FFE27A;padding:0 .08em;border-radius:.08em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.nav{position:sticky;top:14px;background:none;backdrop-filter:none;border:0;padding:0 16px;margin-top:22px}
+.nav__in{max-width:960px;height:64px;padding:0 10px 0 18px;background:rgba(255,255,255,.88);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border:1.5px solid rgba(10,10,10,.1);border-radius:18px;box-shadow:0 8px 30px -18px rgba(10,10,10,.25)}
+.nav__links{color:rgba(10,10,10,.6)}.nav__links a:hover{color:#0A0A0A}
+.nav__cta{border:2px solid #0A0A0A;border-radius:12px;font-weight:600;height:44px;display:inline-flex;align-items:center;padding:0 16px;background:#FFE27A;box-shadow:0 3px 0 #0A0A0A}
+.hero__h{font-weight:700;letter-spacing:-.045em;color:#0A0A0A}
+.hero__sub{color:rgba(10,10,10,.82)}
+.btn{height:56px;padding:0 26px;border-radius:14px;font:600 17px var(--sans);border:2px solid #0A0A0A;transition:transform .2s var(--ease),box-shadow .2s var(--ease),background .2s}
+.btn--primary{background:#FFE27A;color:#0A0A0A;box-shadow:0 3px 0 #0A0A0A}
+.btn--primary:hover{transform:translateY(-1px);box-shadow:0 4px 0 #0A0A0A;background:#FFE27A}
+.btn--primary:active{transform:translateY(2px);box-shadow:0 1px 0 #0A0A0A}
+.btn--ghost{background:transparent}.btn--ghost:hover{background:rgba(10,10,10,.05)}
+.btn--compact{height:48px;font-size:16px}
+.eyebrow,.lab,.cell__k,.plat__k{font:600 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(10,10,10,.6);opacity:1}
+.sec-h,.doc h1{font-weight:700;letter-spacing:-.045em}
+.feats,.dl{max-width:none;padding:clamp(72px,9vw,120px) 0;border-radius:clamp(36px,6vw,96px) clamp(36px,6vw,96px) 0 0}
+.feats>*,.dl>*{max-width:1072px;margin-left:auto;margin-right:auto;padding-left:24px;padding-right:24px}
+.feats{background:#E3F3F4}
+.dl{background:#fff}
+.grid3{border:1.5px solid rgba(10,10,10,.1);background:#fff;padding:0;border-radius:24px}
+.feats .grid3{padding:0;margin-left:auto;margin-right:auto;max-width:1024px}
+.cell{border-color:rgba(10,10,10,.1)}
+.cell h3{font-weight:700;letter-spacing:-.03em}
+.cell p,.plat__a,.doc p,.doc li{color:rgba(10,10,10,.6)}
+.plats{max-width:1024px}
+.plat{background:#E3F3F4;border:1.5px solid rgba(10,10,10,.1);border-radius:20px}
+.plat:hover{background:#FFE27A;border-color:#0A0A0A}
+.plat b{font-weight:700;letter-spacing:-.03em}
+.foot{background:#0A0A0A;color:#fff;border:0}
+.foot .logo,.foot__links a,.foot__made{color:rgba(255,255,255,.7)}
+.foot__links a:hover{color:#fff}
+.frame{border-radius:20px}
+.steps{border:1.5px solid rgba(10,10,10,.1);border-radius:20px;background:#fff}
+.doc{color:#0A0A0A}
+.page .nav{margin-top:22px}
+@media (max-width:560px){.nav{top:10px;padding:0 10px;margin-top:12px}.nav__in{height:56px;padding:0 6px 0 12px;border-radius:16px}}
