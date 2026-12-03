@@ -124,3 +124,38 @@ img,video{max-width:100%;display:block}
 .doc a.btn--primary{color:#0b0b0c}
 .page .nav{position:static;background:none;backdrop-filter:none}.page .nav__in{padding:0}
 .page .foot__in{padding-left:0;padding-right:0}
+
+/* v5.1 Nonolingo palette (Dai #754): aqua page, ink text, butter buttons */
+:root{--bg:#85CED1;--bg2:#E3F3F4;--card:#FFFFFF;--line:rgba(10,10,10,.12);--line2:rgba(10,10,10,.22);
+  --t1:#0A0A0A;--t2:#1F2A2B;--t3:rgba(10,10,10,.62);--accent:#0A0A0A;--accent2:#FFE27A;color-scheme:light}
+body{background:var(--bg);color:var(--t1)}
+.nav{background:rgba(133,206,209,.82);border-bottom-color:var(--line)}
+.logo__mark{background:#FFE27A;border:1.5px solid #0A0A0A;box-shadow:none}
+.logo__mark::after{border-color:#0A0A0A;border-right-color:transparent}
+.nav__cta{background:#fff;border-color:#0A0A0A}
+.nav__cta:hover{background:#FFE27A}
+.pill{background:rgba(255,255,255,.55);border-color:var(--line2);color:var(--t1)}
+.pill__tag{background:#0A0A0A;color:#fff}
+.hero__h{background:none;-webkit-background-clip:initial;background-clip:initial;color:#0A0A0A}
+.btn--primary{background:#FFE27A;color:#0A0A0A;border:2px solid #0A0A0A;box-shadow:0 3px 0 #0A0A0A}
+.btn--primary:hover{background:#FFD84D}
+.btn--ghost{background:#fff;border:2px solid #0A0A0A;color:#0A0A0A}
+.btn--ghost:hover{background:#E3F3F4}
+.shot__glow{background:radial-gradient(50% 50% at 50% 50%,rgba(255,226,122,.55),transparent 70%)}
+.frame{background:#fff;border:2px solid #0A0A0A;box-shadow:0 30px 80px -30px rgba(10,10,10,.45)}
+.frame__bar{border-bottom-color:var(--line)}
+.frame__bar i{background:#d9e9ea}
+.cal__grid u{background:#E3F3F4;border-color:var(--line);color:#0A0A0A;border-left-color:#85CED1}
+.cal__grid u.is-now{background:#FFE27A;border-color:#0A0A0A;border-left-color:#0A0A0A}
+.eyebrow{color:#0A0A0A;opacity:.7}
+.grid3{background:#E3F3F4;border:2px solid #0A0A0A}
+.cell{border-color:var(--line2)}
+.plat{background:#E3F3F4;border:2px solid #0A0A0A}
+.plat:hover{background:#FFE27A;border-color:#0A0A0A}
+.foot{border-top-color:var(--line2)}
+.doc a{text-decoration-color:var(--line2)}
+.doc a.btn--primary{color:#0A0A0A}
+.doc code{background:#fff;border-color:var(--line2)}
+.lab{color:#0A0A0A;opacity:.7}
+.steps{background:#E3F3F4;border:2px solid #0A0A0A}
+:focus-visible{outline-color:#0A0A0A}
