@@ -1,0 +1,16 @@
+/* Web app aligned with site v5 "Pro" (Linear/Raycast). Loaded after site.css on /app only. */
+:root:root:root:root{
+  --paper:#08090A;--surface:#131416;--surface-2:#191A1D;
+  --ink:#F7F8F8;--ink-2:#B4BCD0;--muted:#8A8F98;
+  --line:rgba(255,255,255,.08);--line-strong:rgba(255,255,255,.16);
+  --accent:#FF6A3D;--accent-soft:rgba(255,106,61,.14);--on-accent:#0B0B0C;--on-ink:#0B0B0C;
+  --display:"Inter",-apple-system,"SF Pro Display","Segoe UI",system-ui,sans-serif;--serif:var(--display);
+  --sans:"Inter",-apple-system,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+body{background:var(--paper);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,.h1,.h2{font-family:var(--display)!important;font-weight:600!important;letter-spacing:-.035em!important}
+.btn--primary{background:var(--ink)!important;color:#0B0B0C!important;border-radius:10px!important}
+.btn--primary:hover{background:#fff!important}
+.wordmark i,.wm-dot{color:var(--accent)}
+.lab,.tag{text-transform:none!important;letter-spacing:0!important}
