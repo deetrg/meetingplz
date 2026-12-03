@@ -73,8 +73,8 @@ function shortIn(ms) {
   return s >= 60 ? 'IN ' + Math.ceil(s / 60) + ' MIN' : 'IN ' + s + ' SEC';
 }
 function bannerText(title, ms) {
-  var suffix = ' \u00b7 ' + shortIn(ms);
-  var t = String(title == null ? '' : title).replace(/\s+/g, ' ').trim().toUpperCase() || 'MEETING';
+  var suffix = ' \u00b7 ' + shortIn(ms).toLowerCase();
+  var t = String(title == null ? '' : title).replace(/\s+/g, ' ').trim() || 'Meeting';
   var room = 26 - suffix.length;
   if (t.length > room) t = t.slice(0, Math.max(1, room - 1)).replace(/\s+$/, '') + '\u2026';
   return t + suffix;
@@ -290,7 +290,15 @@ var CSS = [
   '}',
   '@container (max-height:520px){.top{padding-top:20px;padding-bottom:16px}.bot{padding-top:16px;padding-bottom:20px}.hl{font-size:34px}.mtitle{font-size:24px;margin-top:8px}.info{margin-top:14px}.lbls{margin-bottom:12px}.clock{font-size:44px}}',
   '@media (prefers-reduced-motion:reduce){.bob,.tile,.chip::before{animation:none!important}.join .arr,.join{transition:none}}',
-  '.stage.rm .bob,.stage.rm .tile,.stage.rm .chip::before{animation:none!important}'
+  '.stage.rm .bob,.stage.rm .tile,.stage.rm .chip::before{animation:none!important}',
+  /* v6 flyby: brand pill toast instead of plane + split-flap (Dai #764) */
+  '.plane,.rope{display:none!important}',
+  '.bob{animation:none}',
+  '.banner{margin:0;height:auto;padding:12px 22px 12px 16px;gap:0;background:#FFFFFF;border:2px solid #0A0A0A;border-radius:999px;box-shadow:0 4px 0 #0A0A0A,0 20px 40px -18px rgba(10,10,10,.45)}',
+  '.banner::before{content:"";flex:none;width:12px;height:12px;margin-right:12px;border-radius:50%;background:#FFE27A;border:2px solid #0A0A0A;animation:pulse 1.6s ease-in-out infinite}',
+  '.tile{width:auto;height:auto;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font:700 clamp(16px,1.6cqw,20px)/1.2 var(--serif);letter-spacing:-.01em;text-transform:none;color:#0A0A0A;animation:none}',
+  '.tile::after{display:none}',
+  '.tile.sp{width:.32em}'
 ].join('');
 
 /* ---------------- main ---------------- */
@@ -597,32 +605,14 @@ function show(opts) {
     }
     var p = pass();
     var chars = Array.from(hl.querySelectorAll('.ch'));
-    var sr = stage.getBoundingClientRect();
-    var skyY = $('.sky').getBoundingClientRect().top;
-    var planeW = parseFloat(getComputedStyle(fly.querySelector('.plane')).width) || 200;
-    var firstDrop = Infinity;
-    var pcx0 = p.W - planeW / 2; // plane centre within group
+    // v6 (Dai #764): no letter drop. Card pops in, headline letters fade up with a light stagger.
+    var cardAt = mode === 'takeover' ? 80 : 260;
+    track(card.animate([{ opacity: 0, transform: 'translateY(14px) scale(.97)' }, { opacity: 1, transform: 'none' }],
+      { duration: 520, delay: cardAt, easing: 'cubic-bezier(.32,.72,0,1)', fill: 'both' }));
     chars.forEach(function (c, i) {
-      var r = c.getBoundingClientRect();
-      var cx = r.left - sr.left + r.width / 2;
-      // time when plane centre passes this letter: from + pcx0 + (to-from)*t/T = cx
-      var tHit = (cx - p.from - pcx0) / (p.to - p.from) * p.dur;
-      tHit = Math.max(120, tHit);
-      firstDrop = Math.min(firstDrop, tHit);
-      var dy = skyY - (r.top + r.height / 2);
-      var dur = Math.min(900, 520 + Math.abs(dy) * 0.35);
-      track(c.animate([
-        { transform: 'translateY(' + dy + 'px) rotate(' + (i % 2 ? 24 : -24) + 'deg) scale(.5)', opacity: 0, offset: 0 },
-        { opacity: 1, offset: 0.12 },
-        { transform: 'translateY(0) rotate(0deg) scale(1)', opacity: 1, offset: 0.72, easing: 'ease-out' },
-        { transform: 'translateY(-7px) rotate(0deg)', opacity: 1, offset: 0.86, easing: 'ease-in' },
-        { transform: 'translateY(0)', opacity: 1, offset: 1 }
-      ], { duration: dur, delay: tHit, easing: 'cubic-bezier(.45,0,.9,.55)', fill: 'backwards' }));
+      track(c.animate([{ transform: 'translateY(8px)', opacity: 0 }, { transform: 'none', opacity: 1 }],
+        { duration: 420, delay: cardAt + 120 + i * 12, easing: 'cubic-bezier(.32,.72,0,1)', fill: 'backwards' }));
     });
-    // the pass rises (translateY 24 -> 0, opacity) under the dropping letters
-    var cardAt = mode === 'takeover' ? 80 : Math.max(120, firstDrop - 460);
-    track(card.animate([{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }],
-      { duration: 640, delay: cardAt, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'both' }));
     if (mode === 'takeover') track(veil.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, fill: 'both' }));
 
     if (mode === 'flyby') {
