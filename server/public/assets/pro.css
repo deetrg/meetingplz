@@ -120,3 +120,7 @@ img,video{max-width:100%;display:block}
   .foot__made{margin-left:0}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.doc a.btn--primary{color:#0b0b0c}
+.page .nav{position:static;background:none;backdrop-filter:none}.page .nav__in{padding:0}
+.page .foot__in{padding-left:0;padding-right:0}
