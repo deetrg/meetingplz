@@ -90,3 +90,6 @@ button.btn--primary,.btn--primary,#test,.join,.btn{background:#FFE27A!important;
 .stamp{border:1.5px solid rgba(10,10,10,.24)!important;border-style:solid!important;border-radius:999px!important;background:#E3F3F4}
 time,.clock,.brd__t,[class*="clock"],[class*="count"]{font-family:var(--mono)!important}
 .mini::before,.mini::after,.mini__perf,[class*="notch"],[class*="perf"]{display:none!important}
+
+.mini__perf,.mini__perf::before,.mini__perf::after{display:none!important;content:none!important}
+.mini__bot,.mini [class*="bot"]{border-top:1px solid rgba(10,10,10,.12)}
