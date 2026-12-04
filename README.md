@@ -1,26 +1,29 @@
 # MeetingPlz
 
-Two minutes before a meeting, a meme takes over your Mac screen (or a plane flies by with your reminder) until you join.
+Two minutes before every Google Calendar meeting, MeetingPlz puts a reminder in front of you with one button: Join.
 
-**[Download for Mac](https://github.com/deetrg/meetingplz/releases/latest/download/MeetingPlz-mac-arm64.zip)** · Free · macOS 14+ · Apple silicon · https://meetingplz.pages.dev
+**[Download for Mac](https://github.com/deetrg/meetingplz/releases/latest/download/MeetingPlz-mac.dmg)** · [Windows](https://github.com/deetrg/meetingplz/releases/latest/download/MeetingPlz-windows-setup.exe) · [Chrome extension](https://chromewebstore.google.com/detail/meetingplz/okjghncicmmnkjldlifmficdjeoacopm) · [Web app](https://meetingplz.nonolingo.com/app) · Free
+
+Website: https://meetingplz.nonolingo.com
 
 ## What it does
 
-- Connect Google Calendar, or paste any calendar link.
-- Two minutes before a meeting (30 s to 10 min, your choice): Meme takeover (9 reaction memes, rotating) or Fly-by banner (a plane crosses your screen, the reminder sits on top of your work).
-- One button joins the call. Routines, tasks and solo calendar blocks are left alone.
-- Pick an alarm (jingle, buzz, bell, beep, chime, off); the character can read the reminder out loud.
+- Sign in with Google (read-only calendar access). Several Google accounts can share one list.
+- Before each meeting (30 seconds to 10 minutes, your choice) a reminder appears: a fly-by banner over your work, or a full-screen takeover until you join.
+- One button joins the call. Solo blocks, all-day events and declined invites stay quiet.
+- Alarm sound or silent. Snooze for a minute.
 
 ## Install
 
-1. Download the zip and open it.
-2. Open **MeetingPlz**. It moves itself to Applications and walks you through setup.
-3. This build is not notarized yet: macOS may ask you to confirm in System Settings › Privacy & Security › Open Anyway.
+- Mac: download the .dmg, drag MeetingPlz to Applications. macOS 11 or later, Apple silicon and Intel. Signed with Developer ID and notarized by Apple.
+- Windows: run the installer.
+- Chrome, Edge, Brave, Arc: add it from the Chrome Web Store.
+- iPhone: open the web app in Safari and add it to your Home Screen.
 
 ## Privacy
 
-Your calendar never leaves your Mac. No servers, no analytics. https://meetingplz.pages.dev/privacy
+MeetingPlz keeps an encrypted Google sign-in token and your next 24 hours of meeting titles and times, only to remind you. It counts anonymous page and button events (no cookies, no IP addresses). Nothing is sold or shared. Full policy: https://meetingplz.nonolingo.com/privacy
 
-Memes and clips belong to their creators and are included for personal, non-commercial use.
+## License
 
-Made by Dai Truong
+Copyright (c) 2026 Dai Truong. All rights reserved. See [LICENSE](LICENSE).
