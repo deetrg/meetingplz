@@ -199,3 +199,6 @@ body{font:400 17px/1.55 var(--sans)}
 .doc{color:#0A0A0A}
 .page .nav{margin-top:22px}
 @media (max-width:560px){.nav{top:10px;padding:0 10px;margin-top:12px}.nav__in{height:56px;padding:0 6px 0 12px;border-radius:16px}}
+/* Plz Eyes wordmark (shared/art/brand), 2026-12-07 */
+.logo__word{display:block;height:36px;width:auto;margin-left:-6px}
+.foot .logo__word{height:32px}
