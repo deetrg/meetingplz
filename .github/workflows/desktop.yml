@@ -54,7 +54,8 @@ jobs:
         run: npm ci
       - name: Generate icons
         working-directory: desktop
-        run: npx tauri icon ../shared/art/icon-1024.png
+        # macOS icon grid version of the Plz Eyes logo (824 px art on a 1024 canvas), made by shared/brand/export.cjs
+        run: npx tauri icon src-tauri/icons/app-1024.png
       - name: Build universal app
         working-directory: desktop
         run: npx tauri build --bundles app --target universal-apple-darwin
