@@ -419,7 +419,7 @@
 
   if (typeof module === 'object' && module.exports) module.exports = { create: create };
   if (typeof importScripts === 'function') {
-    importScripts('core.js');
+    importScripts('crash.js', 'core.js');
     create({ chrome: root.chrome, core: root.MeetingPlzCore, fetch: root.fetch.bind(root) }).register();
   }
 })(typeof self !== 'undefined' ? self : globalThis);
