@@ -1,6 +1,15 @@
 /* MeetingPlz service worker: Web Push reminders. */
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+// Crash reporting (anonymous, self-hosted): uncaught errors in the service worker go to /api/client-error.
+function reportSwError(kind, r) {
+  try {
+    fetch('/api/client-error', { method: 'POST', headers: { 'content-type': 'text/plain' }, body: JSON.stringify({ client: 'web', kind, message: String((r && (r.message || r.name)) || r).slice(0, 300), source: '/app-sw.js', stack: String((r && r.stack) || '').slice(0, 2000), version: 'sw' }) }).catch(() => {});
+  } catch { /* ignore */ }
+}
+self.addEventListener('error', (e) => reportSwError('error', e.error || e.message));
+self.addEventListener('unhandledrejection', (e) => reportSwError('unhandledrejection', e.reason));
+
 
 // Local-only receipt log (Cache Storage, last 20) so a push can be verified from the page: caches.open('mp-push-log').
 async function logPush(entry) {

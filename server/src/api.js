@@ -5,6 +5,7 @@ import { listAccounts, loadUpcoming } from './events.js';
 import { buildPayload, pushToUser } from './notify.js';
 import { sendWebPush } from './push.js';
 import { bump, cleanRef, metricsHandler } from './metrics.js';
+import { clientErrorHandler, recordError } from './errors.js';
 import { collectStats, isAdmin, renderStatsHtml } from './stats.js';
 import { b64uDecode, b64uEncode, hmacSign, hmacVerify, json, parseCookies, randomId, randomToken, sha256Hex, utf8, fromUtf8 } from './util.js';
 
@@ -424,6 +425,7 @@ export async function statsPage(request, env) {
 
 const ROUTES = {
   'POST /api/m': { fn: metricsHandler, auth: false },
+  'POST /api/client-error': { fn: clientErrorHandler, auth: false },
   'GET /api/admin/stats': { fn: adminStats, auth: true },
   'GET /api/auth/google/start': { fn: authStart, auth: false },
   'GET /api/auth/google/callback': { fn: authCallback, auth: false },
@@ -465,6 +467,8 @@ export async function handleApi(request, env, ctx) {
     return wrap(await route.fn(request, env, url, user, ctx, arg));
   } catch (e) {
     console.log('api error', path, String(e && e.stack));
+    const rec = recordError(env, { client: 'server', kind: 'exception', message: String((e && e.message) || e), source: `${request.method} ${path}`, stack: String((e && e.stack) || '') });
+    if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(rec); else await rec;
     return wrap(json({ error: 'server_error' }, 500));
   }
 }
